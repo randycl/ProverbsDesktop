@@ -1,0 +1,77 @@
+﻿<Window x:Class="ProverbsDesktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Proverbs"
+        Height="600"
+        Width="1000">
+
+        <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Top"
+                            Orientation="Horizontal"
+                            Margin="0,0,0,10">
+                        <Button Content="Add Proverb"
+                                Width="140"
+                                Height="36"
+                                materialDesign:ButtonAssist.CornerRadius="4"
+                                Click="AddProverb_Click"/>
+                        <Button Content="Edit Selected"
+                                Width="140"
+                                Height="36"
+                                Margin="10,0,0,0"
+                                Click="EditProverb_Click"/>
+                        <StackPanel Orientation="Horizontal"
+                                        Margin="10">
+                                <TextBlock Text="Filter by Category:"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,10,0"/>
+
+                                <ComboBox x:Name="CategoryFilterBox"
+                                          Width="200"
+                                          SelectionChanged="CategoryFilterBox_SelectionChanged"/>
+                        </StackPanel>
+                </StackPanel>
+
+                <DataGrid x:Name="ProverbsGrid"
+                          AutoGenerateColumns="False"
+                          HorizontalScrollBarVisibility="Auto"
+                          ColumnWidth="SizeToHeader"
+                          CanUserResizeColumns="True"
+                          IsReadOnly="True"
+                          Margin="0,10,0,0"
+                          materialDesign:DataGridAssist.CellPadding="8"
+                          materialDesign:DataGridAssist.ColumnHeaderPadding="10"
+                          MouseDoubleClick="ProverbsGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                                <DataGridTextColumn Header="Reference"
+                                                    Binding="{Binding Reference}"
+                                                    Width="150"/>
+                                <DataGridTemplateColumn Header="Text"
+                                                        Width="*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                        <TextBlock Text="{Binding Text}"
+                                                                   TextWrapping="Wrap"
+                                                                   TextTrimming="None"
+                                                                   MaxWidth="450"
+                                                                   Padding="4"
+                                                                   VerticalAlignment="Top"/>
+                                                </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="Categories"
+                                                        Width="200">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                        <TextBlock Text="{Binding Categories}"
+                                                                   TextWrapping="Wrap"
+                                                                   MaxWidth="200"
+                                                                   VerticalAlignment="Center"
+                                                                   Padding="2"/>
+                                                </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                </DataGrid>
+        </DockPanel>
+</Window>
